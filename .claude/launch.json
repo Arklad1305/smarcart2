@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "smarcart-dev",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["C:/Users/krato/OneDrive/Escritorio/smarcart2/node_modules/nodemon/bin/nodemon.js", "C:/Users/krato/OneDrive/Escritorio/smarcart2/server.js"],
+      "port": 3000
+    }
+  ]
+}
