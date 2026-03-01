@@ -2,6 +2,7 @@
  * SmartCart - Dashboard local
  * Corre en http://localhost:3000
  */
+require('dotenv').config();
 const express = require('express');
 const app = express();
 app.use(express.json());
@@ -10,7 +11,7 @@ app.use(express.json());
 const JUMBO = {
   url: 'https://bff.jumbo.cl/catalog/plp',
   headers: {
-    'apikey': 'be-reg-groceries-jumbo-catalog-w54byfvkmju5',
+    'apikey': process.env.JUMBO_API_KEY,
     'content-type': 'application/json',
     'origin': 'https://www.jumbo.cl',
     'referer': 'https://www.jumbo.cl/',
@@ -22,7 +23,7 @@ const JUMBO = {
 const SISA = {
   url: 'https://be-reg-groceries-bff-sisa.ecomm.cencosud.com/catalog/plp',
   headers: {
-    'apikey': 'be-reg-groceries-sisa-catalog-wdhhq5a2fken',
+    'apikey': process.env.SISA_API_KEY,
     'content-type': 'application/json',
     'origin': 'https://www.santaisabel.cl',
     'referer': 'https://www.santaisabel.cl/',
@@ -109,8 +110,8 @@ async function searchSisa(query) {
 async function searchUnimarc(query) {
   try {
     const tokens = await getUnimarcTokens();
-    const anonymous = tokens.anonymous || 'uQKBwYo-lhKi77vklkWmu'; // fallback
-    const session   = tokens.session   || '0BkOZu1ZN-Vb0fXnR1wjM'; // fallback
+    const anonymous = tokens.anonymous || process.env.UNIMARC_ANON_FALLBACK;
+    const session   = tokens.session   || process.env.UNIMARC_SESSION_FALLBACK;
     const res = await fetch('https://bff-unimarc-ecommerce.unimarc.cl/catalog/product/search', {
       method: 'POST',
       headers: {
