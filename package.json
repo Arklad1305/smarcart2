@@ -1,0 +1,22 @@
+{
+  "name": "smarcart",
+  "version": "0.1.0",
+  "description": "Comparador de precios para supermercados chilenos",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": ["supermercados", "chile", "precios", "comparador"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
